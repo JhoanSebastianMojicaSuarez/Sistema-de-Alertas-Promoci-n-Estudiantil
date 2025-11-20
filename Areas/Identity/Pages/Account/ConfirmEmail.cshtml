@@ -1,0 +1,20 @@
+﻿@page
+@model ConfirmEmailModel
+@{
+    ViewData["Title"] = "Confirm email";
+}
+
+<h1>@ViewData["Title"]</h1>
+<partial name="_StatusMessage" model="Model.StatusMessage" />
+@if (Model.StatusMessage == "Thank you for confirming your email.")
+{
+    <a class="btn btn-outline-primary" asp-page="CompleteProfile" asp-route-userId="@Model.UserId">
+        Complete Your Profile
+    </a>
+}
+else
+{
+    <a class="btn btn-outline-primary" asp-area="" asp-controller="Home" asp-action="Index">
+        Back to Home
+    </a>
+}

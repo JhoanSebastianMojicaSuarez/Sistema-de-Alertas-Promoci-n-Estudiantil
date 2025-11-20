@@ -1,0 +1,213 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1 class="text-black text-center my-4">Dashboard Académico</h1>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h2 class="text-center">Cantidad de Perdida de Materias por Estudiante</h2>
+            </div>
+            <div class="card-body">
+                <div class="row justify-content-center mb-3">
+                    <div class="col-auto">
+                        <select id="ChartType1" class="form-control">
+                            <option selected>---Seleccionar tipo de gráfico---</option>
+                            <option>bar</option>
+                            <option>line</option>
+                            <option>pie</option>
+                            <option>doughnut</option>
+                        </select>
+                    </div>
+                    <div class="col-auto">
+                        <button id="ID1" class="btn btn-primary">Mostrar Gráfico</button>
+                    </div>
+                </div>
+                <div id="ChartView1">
+                    <canvas id="myChart1" class="text-center"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h2 class="text-center">Distribución por Estado Académico</h2>
+            </div>
+            <div class="card-body">
+                <div class="row justify-content-center mb-3">
+                    <div class="col-auto">
+                        <select id="ChartType2" class="form-control">
+                            <option selected>---Seleccionar tipo de gráfico---</option>
+                            <option>bar</option>
+                            <option>line</option>
+                            <option>pie</option>
+                            <option>doughnut</option>
+                        </select>
+                    </div>
+                    <div class="col-auto">
+                        <button id="ID2" class="btn btn-primary">Mostrar Gráfico</button>
+                    </div>
+                </div>
+                <div id="ChartView2">
+                    <canvas id="myChart2" class="text-center"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-8 mb-4">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h2 class="text-center">Estudiantes por Convenio</h2>
+            </div>
+            <div class="card-body">
+                <div class="row justify-content-center mb-3">
+                    <div class="col-auto">
+                        <select id="ChartType3" class="form-control">
+                            <option selected>---Seleccionar tipo de gráfico---</option>
+                            <option>bar</option>
+                            <option>line</option>
+                            <option>pie</option>
+                            <option>doughnut</option>
+                        </select>
+                    </div>
+                    <div class="col-auto">
+                        <button id="ID3" class="btn btn-primary">Mostrar Gráfico</button>
+                    </div>
+                </div>
+                <div id="ChartView3">
+                    <canvas id="myChart3" class="text-center"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script type="text/javascript">
+    $(function () {
+        // Fallas por Estudiante
+        $("#ID1").click(function () {
+            var chartType = $("#ChartType1").val();
+            $("#ChartView1").html('<canvas id="myChart1" style="max-width:500px; max-height:350px;"></canvas>');
+
+            $.ajax({
+                type: "POST",
+                url: "/Dashboard/GetFallasPorEstudiante",
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (data) {
+                    var _chartLabels = data[0];
+                    var _chartData = data[1];
+                    new Chart("myChart1", {
+                        type: chartType,
+                        data: {
+                            labels: _chartLabels,
+                            datasets: [{
+                                label: 'Fallas por Estudiante',
+                                backgroundColor: ["red", "green", "blue", "orange", "brown", "purple"],
+                                data: _chartData
+                            }]
+                        }
+                    });
+                }
+            });
+        });
+
+        // Distribución por Estado Académico
+        $("#ID2").click(function () {
+            var chartType = $("#ChartType2").val();
+            $("#ChartView2").html('<canvas id="myChart2" style="max-width:500px; max-height:350px;"></canvas>');
+
+            $.ajax({
+                type: "POST",
+                url: "/Dashboard/GetDistribucionPorEstadoAcademico",
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (data) {
+                    var _chartLabels = data[0];
+                    var _chartData = data[1];
+                    new Chart("myChart2", {
+                        type: chartType,
+                        data: {
+                            labels: _chartLabels,
+                            datasets: [{
+                                label: 'Distribución por Estado Académico',
+                                backgroundColor: ["red", "green", "blue", "orange", "brown", "purple"],
+                                data: _chartData
+                            }]
+                        }
+                    });
+                }
+            });
+        });
+
+        // Estudiantes por Convenio
+        $("#ID3").click(function () {
+            var chartType = $("#ChartType3").val();
+            $("#ChartView3").html('<canvas id="myChart3" style="max-width:500px; max-height:350px;"></canvas>');
+
+            $.ajax({
+                type: "POST",
+                url: "/Dashboard/GetEstudiantesPorConvenio",
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (data) {
+                    var _chartLabels = data[0];
+                    var _chartData = data[1];
+                    new Chart("myChart3", {
+                        type: chartType,
+                        data: {
+                            labels: _chartLabels,
+                            datasets: [{
+                                label: 'Estudiantes por Convenio',
+                                backgroundColor: ["red", "green", "blue", "orange", "brown", "purple"],
+                                data: _chartData
+                            }]
+                        }
+                    });
+                }
+            });
+        });
+
+        // Cargar contadores de fallas y estudiantes con altas fallas
+        $.ajax({
+            type: "GET",
+            url: "/Dashboard/GetFallasPorPeriodo",
+            data: { days: 7 },
+            dataType: "json",
+            success: function (data) {
+                $("#fallasCounts7Days").text(data);
+            }
+        });
+
+        $.ajax({
+            type: "GET",
+            url: "/Dashboard/GetFallasPorPeriodo",
+            data: { days: 30 },
+            dataType: "json",
+            success: function (data) {
+                $("#fallasCounts30Days").text(data);
+            }
+        });
+
+        $.ajax({
+            type: "GET",
+            url: "/Dashboard/GetEstudiantesConAltasFallas",
+            dataType: "json",
+            success: function (data) {
+                $("#studentsWithHighFallas").text(data);
+            }
+        });
+    });
+</script>
+

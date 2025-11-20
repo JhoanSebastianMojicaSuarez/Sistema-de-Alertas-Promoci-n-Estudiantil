@@ -1,0 +1,245 @@
+﻿@model AppUdies.Models.Rendimiento
+
+@{
+    ViewData["Title"] = "Editar";
+}
+
+<head>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #0AA8B0, #00c6ff, #0072ff, #0AA8B0);
+            background-size: 400% 400%;
+            animation: gradientMove 10s ease infinite;
+            color: #333;
+        }
+
+        h1 {
+            color: #0AA8B0;
+            font-weight: 700;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        h4 {
+            color: #6c757d;
+            text-align: center;
+            font-weight: 500;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: #ffffff;
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            padding: 30px;
+            margin: 30px auto;
+            max-width: 600px;
+            transition: all 0.3s ease;
+        }
+
+            .card:hover {
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            }
+
+        label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-control, .form-select {
+            border-radius: 10px;
+            padding: 10px;
+            border: 1px solid #ced4da;
+            transition: all 0.2s ease;
+        }
+
+            .form-control:focus, .form-select:focus {
+                border-color: #0AA8B0;
+                box-shadow: 0 0 5px rgba(10, 168, 176, 0.4);
+            }
+
+        .form-check-input {
+            width: 20px;
+            height: 20px;
+            accent-color: #0AA8B0;
+        }
+
+        .btn-primary {
+            background-color: #0AA8B0;
+            border: none;
+            border-radius: 25px;
+            padding: 10px 25px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+            .btn-primary:hover {
+                background-color: #09939a;
+                transform: translateY(-2px);
+            }
+
+        .btn-secondary {
+            background-color: #6c757d;
+            border: none;
+            border-radius: 25px;
+            padding: 10px 25px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+            .btn-secondary:hover {
+                background-color: #5a6268;
+                transform: translateY(-2px);
+            }
+
+        .btn-outline-secondary {
+            border-color: #0AA8B0;
+            color: #0AA8B0;
+            border-radius: 25px;
+            font-weight: 600;
+        }
+
+            .btn-outline-secondary:hover {
+                background-color: #0AA8B0;
+                color: white;
+            }
+
+        #resultadosBusqueda .list-group-item {
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+            #resultadosBusqueda .list-group-item:hover {
+                background-color: #0AA8B0;
+                color: white;
+            }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <h1><i class="bi bi-pencil-square"></i> Editar Asignación</h1>
+        <h4>Rendimiento</h4>
+        <hr />
+
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+
+            <div class="form-group mb-3">
+                <label for="Fallas" class="control-label">Materias Perdidas</label>
+                <input asp-for="Fallas" class="form-control" />
+                <span asp-validation-for="Fallas" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label for="MateriaId" class="control-label">Periodo Académico</label>
+                <select asp-for="MateriaId" class="form-select" asp-items="ViewBag.MateriaId"></select>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="EstudianteId" class="control-label">Apellidos Estudiante</label>
+                <div class="input-group">
+                    <input id="searchApellido" type="text" class="form-control" placeholder="Buscar por apellido..." autocomplete="off" />
+                </div>
+                <div id="resultadosBusqueda" class="mt-2" style="max-height: 200px; overflow-y: auto;"></div>
+                <input asp-for="EstudianteId" type="hidden" />
+                <span asp-validation-for="EstudianteId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label for="AjusteRazonable" class="control-label">Asistencia a Udies</label>
+                <input asp-for="AjusteRazonable" class="form-check-input ms-2" type="checkbox" />
+                <span asp-validation-for="AjusteRazonable" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label for="DescripcionAjusteRazonable" class="control-label">Descripción de Asistencia a Udies</label>
+                <input asp-for="DescripcionAjusteRazonable" class="form-control" placeholder="Descripción (opcional)" />
+                <span asp-validation-for="DescripcionAjusteRazonable" class="text-danger"></span>
+            </div>
+
+            <div class="d-flex justify-content-center gap-3 mt-4">
+                <input type="submit" value="Guardar" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Volver</a>
+            </div>
+        </form>
+    </div>
+
+    @section Scripts {
+        @{
+            await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        }
+        <script>
+            $(document).ready(function () {
+                var typingTimer;
+                var doneTypingInterval = 200;
+
+                $('#searchApellido').on('input', function () {
+                    clearTimeout(typingTimer);
+                    var texto = $(this).val();
+                    if (texto.length >= 2) {
+                        typingTimer = setTimeout(function () {
+                            buscarEstudiantes(texto);
+                        }, doneTypingInterval);
+                    } else {
+                        $('#resultadosBusqueda').empty();
+                    }
+                });
+
+                function buscarEstudiantes(apellido) {
+                    $.ajax({
+                        url: '@Url.Action("BuscarEstudiantesPorApellido", "Estudiantes")',
+                        type: 'GET',
+                        data: { apellido: apellido },
+                        success: function (data) {
+                            $('#resultadosBusqueda').empty();
+                            if (data.length === 0) {
+                                $('#resultadosBusqueda').append('<div class="alert alert-info py-1">No se encontraron estudiantes con ese apellido</div>');
+                            } else {
+                                var list = $('<div class="list-group"></div>');
+                                $.each(data, function (i, estudiante) {
+                                    list.append(
+                                        $('<a href="#" class="list-group-item list-group-item-action py-1" data-id="' + estudiante.id + '">' +
+                                            estudiante.apellidos + ', ' + estudiante.nombres +
+                                            (estudiante.cedula ? ' - Cédula: ' + estudiante.cedula : '') +
+                                            '</a>')
+                                            .click(function () {
+                                                $('#EstudianteId').val(estudiante.id);
+                                                $('#searchApellido').val(estudiante.apellidos + ', ' + estudiante.nombres);
+                                                $('#resultadosBusqueda').empty();
+                                                return false;
+                                            })
+                                    );
+                                });
+                                $('#resultadosBusqueda').append(list);
+                            }
+                        },
+                        error: function () {
+                            $('#resultadosBusqueda').empty().append('<div class="alert alert-danger py-1">Error al buscar estudiantes</div>');
+                        }
+                    });
+                }
+
+                var estudianteId = $('#EstudianteId').val();
+                if (estudianteId) {
+                    $.ajax({
+                        url: '@Url.Action("ObtenerEstudiante", "Estudiantes")',
+                        type: 'GET',
+                        data: { id: estudianteId },
+                        success: function (estudiante) {
+                            if (estudiante) {
+                                $('#searchApellido').val(estudiante.apellidos + ', ' + estudiante.nombres);
+                            }
+                        }
+                    });
+                }
+            });
+        </script>
+    }
+</body>

@@ -1,0 +1,168 @@
+﻿@using AppUdies.Data.Static
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - AppUdies</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/AppUdies.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar-custom {
+            background: #fff;
+            border-bottom: 2px solid #e0f7fa;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+            padding: 0.8rem 2rem;
+        }
+
+        .navbar-brand img {
+            max-width: 180px;
+            max-height: 56px;
+            border-radius: 1rem;
+            background: #f9f9f9;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.11);
+            transition: transform 0.2s;
+        }
+
+        .nav-link, .dropdown-toggle {
+            color: #0AA8B0 !important;
+            border-radius: 32px;
+            padding: 0.5rem 1rem;
+            margin-right: 0.4rem;
+            font-weight: 600;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+            .nav-link:hover, .dropdown-toggle:hover, .dropdown-item:hover {
+                background: #e0f7fa;
+                color: #00796b !important;
+            }
+
+        .dropdown-menu {
+            border-radius: 1rem;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        }
+
+        .dropdown-item {
+            color: #0AA8B0 !important;
+            font-weight: 500;
+            border-radius: 0.7rem;
+            margin: 0.2rem 0;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .container {
+            flex: 1 0 auto;
+        }
+
+        .footer-custom {
+            background: #fff;
+            color: #00796b;
+            width: 100%;
+            border-top: 2px solid #e0f7fa;
+            box-shadow: 0 -2px 8px rgba(0,0,0,0.04);
+            font-size: 1rem;
+            padding: 1rem 0;
+            position: fixed;
+            left: 0;
+            bottom: 0;
+            z-index: 100;
+            text-align: center;
+        }
+
+            .footer-custom a {
+                color: #0AA8B0;
+                text-decoration: underline;
+                font-weight: 500;
+                transition: color 0.2s;
+            }
+
+                .footer-custom a:hover {
+                    color: #00796b;
+                }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-custom font-weight-bold">
+            <div class="container-fluid">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                    <img src="~/images/iconUSTA.png" alt="Logo USTA">
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"
+                        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            @if (User.Identity.IsAuthenticated && User.IsInRole(UserRoles.User))
+                            {
+                                <a class="nav-link" asp-area="" asp-controller="Foroes" asp-action="IndexUser">
+                                    <i class="bi bi-envelope-paper-fill"></i> Mis Foros
+                                </a>
+                            }
+                        </li>
+
+                        @if (User.Identity.IsAuthenticated && User.IsInRole(UserRoles.Admin))
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" data-bs-toggle="dropdown"
+                                   aria-haspopup="true" aria-expanded="false">
+                                    <i class="bi bi-gear-fill"></i> Administración
+                                </a>
+                                <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                                    <a class="dropdown-item" asp-controller="Usuarios" asp-action="Index"><i class="bi bi-people"></i> Usuarios</a>
+                                    <a class="dropdown-item" asp-controller="Estudiantes" asp-action="Index"><i class="bi bi-backpack2-fill"></i> Estudiantes</a>
+                                    <a class="dropdown-item" asp-controller="Materias" asp-action="Index"><i class="bi bi-journal-text"></i> Periodos Académicos</a>
+                                    <a class="dropdown-item" asp-controller="Rendimientoes" asp-action="Index"><i class="bi bi-bar-chart-line-fill"></i> Rendimientos</a>
+                                    <a class="dropdown-item" asp-controller="Convenios" asp-action="Index"><i class="bi bi-building"></i> Convenios</a>
+                                    <a class="dropdown-item" asp-controller="EstadoAcademicoes" asp-action="Index"><i class="bi bi-file-spreadsheet-fill"></i> Estados Académicos</a>
+                                    <a class="dropdown-item" asp-controller="EstadoSnies" asp-action="Index"><i class="bi bi-wrench-adjustable-circle-fill"></i> Estados SNIES</a>
+                                </div>
+                            </li>
+                        }
+                    </ul>
+                    <partial name="_LoginPartial" />
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+  
+    <footer class="footer-custom">
+        <div class="container d-flex justify-content-center align-items-center">
+            <span>&copy; 2024 - UDIES - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacidad</a></span>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

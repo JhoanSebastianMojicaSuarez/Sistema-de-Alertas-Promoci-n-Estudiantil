@@ -1,0 +1,156 @@
+﻿@model AppUdies.Models.Materia
+
+@{
+    ViewData["Title"] = "Eliminar";
+}
+
+<head>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #0AA8B0, #00c6ff, #0072ff, #0AA8B0);
+            background-size: 400% 400%;
+            animation: gradientMove 10s ease infinite;
+            color: #333;
+        }
+
+
+        h1 {
+            color: #d9534f;
+            font-weight: 700;
+            margin-top: 30px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        h3 {
+            text-align: center;
+            font-weight: 500;
+            color: #444;
+            margin-bottom: 30px;
+        }
+
+        h4 {
+            color: #0AA8B0;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .card-delete {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 35px 40px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            max-width: 700px;
+            margin: 0 auto;
+            transition: all 0.3s ease;
+        }
+
+            .card-delete:hover {
+                box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            }
+
+        dt {
+            color: #0AA8B0;
+            font-weight: 600;
+            text-align: right;
+            padding-top: 8px;
+        }
+
+        dd {
+            color: #444;
+            padding-left: 15px;
+            padding-top: 8px;
+        }
+
+        hr {
+            border: none;
+            border-top: 2px solid #0AA8B0;
+            width: 60%;
+            margin: 20px auto;
+            opacity: 0.5;
+        }
+
+        .btn-danger {
+            border-radius: 25px;
+            padding: 10px 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+            .btn-danger:hover {
+                transform: translateY(-2px);
+                background-color: #bb2d3b;
+            }
+
+        .btn-secondary {
+            border-radius: 25px;
+            padding: 10px 25px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+            .btn-secondary:hover {
+                transform: translateY(-2px);
+            }
+
+        .btn-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .warning-icon {
+            font-size: 60px;
+            color: #dc3545;
+            text-align: center;
+            display: block;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container my-5">
+        
+        
+        <div class="card-delete">
+            <h1><i class="bi bi-exclamation-triangle-fill"></i> Eliminar Materia</h1>
+            <h3>¿Está seguro de que desea eliminar este registro?</h3>
+        
+            <h4><i class="bi bi-journal-x"></i> Información de la Materia</h4>
+            <hr />
+
+            <dl class="row">
+                <dt class="col-sm-4">
+                    @Html.DisplayNameFor(model => model.Nombre)
+                </dt>
+                <dd class="col-sm-8">
+                    @Html.DisplayFor(model => model.Nombre)
+                </dd>
+
+                <dt class="col-sm-4">
+                    @Html.DisplayNameFor(model => model.NumeroCreditos)
+                </dt>
+                <dd class="col-sm-8">
+                    @Html.DisplayFor(model => model.NumeroCreditos)
+                </dd>
+            </dl>
+
+            <div class="btn-container">
+                <form asp-action="Delete" class="d-inline">
+                    <input type="hidden" asp-for="Id" />
+                    <button type="submit" class="btn btn-danger me-2">
+                        <i class="bi bi-trash"></i> Eliminar
+                    </button>
+                </form>
+                <a asp-action="Index" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left"></i> Volver a la lista
+                </a>
+            </div>
+        </div>
+    </div>
+</body>

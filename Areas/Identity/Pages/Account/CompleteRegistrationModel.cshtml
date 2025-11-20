@@ -1,0 +1,123 @@
+﻿@page
+@model AppUdies.Areas.Identity.Pages.Account.CompleteRegistrationModel
+
+@{
+    ViewData["Title"] = "Completa tu registro";
+}
+
+<head>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+    <style>
+        body {
+            background-color: #f2f6f7;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        h1 {
+            color: #0AA8B0;
+            font-weight: 700;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.1);
+            padding: 40px 45px;
+            margin: 50px auto;
+            max-width: 550px;
+            transition: all 0.3s ease;
+        }
+
+            .card:hover {
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            }
+
+        .form-floating label {
+            color: #6c757d;
+        }
+
+        .form-control {
+            border-radius: 10px;
+            border: 1px solid #ced4da;
+            padding: 10px 15px;
+            font-size: 1rem;
+        }
+
+            .form-control:focus {
+                border-color: #0AA8B0;
+                box-shadow: 0 0 0 0.2rem rgba(10, 168, 176, 0.25);
+            }
+
+        .btn-primary {
+            background-color: #0AA8B0;
+            border: none;
+            border-radius: 25px;
+            padding: 10px 20px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            width: 100%;
+        }
+
+            .btn-primary:hover {
+                background-color: #09939a;
+                transform: translateY(-2px);
+            }
+
+        .text-danger {
+            font-size: 0.9rem;
+        }
+
+        hr {
+            border-top: 2px solid #0AA8B0;
+            width: 60px;
+            margin: 15px auto 25px auto;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1><i class="bi bi-person-plus"></i> Completa tu registro</h1>
+
+        <div class="card">
+            <form method="post">
+                <hr />
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <div class="form-floating mb-3">
+                    <input asp-for="Input.Nombres" class="form-control" aria-required="true" placeholder="Juan Sebastián" />
+                    <label asp-for="Input.Nombres">Nombres</label>
+                    <span asp-validation-for="Input.Nombres" class="text-danger"></span>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <input asp-for="Input.Apellidos" class="form-control" aria-required="true" placeholder="Leal Pinzón" />
+                    <label asp-for="Input.Apellidos">Apellidos</label>
+                    <span asp-validation-for="Input.Apellidos" class="text-danger"></span>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <input asp-for="Input.FechaNacimiento" class="form-control" type="date" aria-required="true" />
+                    <label asp-for="Input.FechaNacimiento">Fecha de Nacimiento</label>
+                    <span asp-validation-for="Input.FechaNacimiento" class="text-danger"></span>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <input asp-for="Input.PhoneNumber" class="form-control" aria-required="true" placeholder="+57 123456789" />
+                    <label asp-for="Input.PhoneNumber">Teléfono</label>
+                    <span asp-validation-for="Input.PhoneNumber" class="text-danger"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary mt-2">
+                    <i class="bi bi-check-circle"></i> Registrar
+                </button>
+            </form>
+        </div>
+    </div>
+</body>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

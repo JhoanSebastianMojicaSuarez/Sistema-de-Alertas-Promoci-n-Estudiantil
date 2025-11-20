@@ -1,0 +1,27 @@
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.cache
+*.sln.docstates
+
+# Build
+bin/
+obj/
+
+# Logs
+*.log
+
+# Configuración de usuario
+*.user
+*.userosscache
+
+# Docker
+docker-compose.override.yml
+docker-compose.debug.yml
+
+# Otros
+*.db
+*.mdf
+*.ldf
+appsettings.Development.json

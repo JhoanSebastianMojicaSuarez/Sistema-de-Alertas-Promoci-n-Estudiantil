@@ -1,0 +1,170 @@
+﻿@model IEnumerable<AppUdies.Models.Rendimiento>
+
+@{
+    ViewData["Title"] = "Semáforo de Rendimiento del Estudiante";
+}
+
+<div class="container py-5">
+   
+    <div class="text-center mb-5">
+        <h2 class="fw-bold text-black mb-3 display-6">
+            <i class="bi bi-traffic-light me-2"></i> Semáforo de Rendimiento del Estudiante
+        </h2>
+
+        @if (Model.Any())
+        {
+            <p class="text-muted fs-5 mb-0">
+                <i class="bi bi-person-circle me-2"></i>
+                <strong class="text-dark">@Model.First().Estudiante.Nombres @Model.First().Estudiante.Apellidos</strong>
+            </p>
+        }
+    </div>
+
+   
+    <div class="d-flex justify-content-center align-items-center flex-wrap gap-4 mb-5">
+        <div class="d-flex align-items-center">
+            <div class="rounded-circle me-2" style="width:22px;height:22px;background-color:#28a745;box-shadow:0 0 8px #28a745;"></div>
+            <span class="fw-semibold text-secondary">Buen rendimiento</span>
+        </div>
+        <div class="d-flex align-items-center">
+            <div class="rounded-circle me-2" style="width:22px;height:22px;background-color:#ffc107;box-shadow:0 0 8px #ffc107;"></div>
+            <span class="fw-semibold text-secondary">Rendimiento regular</span>
+        </div>
+        <div class="d-flex align-items-center">
+            <div class="rounded-circle me-2" style="width:22px;height:22px;background-color:#dc3545;box-shadow:0 0 8px #dc3545;"></div>
+            <span class="fw-semibold text-secondary">Bajo rendimiento</span>
+        </div>
+    </div>
+
+   
+    <div class="row justify-content-center g-4">
+        @foreach (var rendimiento in Model)
+        {
+            var colorSemaforo = rendimiento.ObtenerSemaforo();
+
+            var colorBorde = colorSemaforo == "Rojo" ? "#dc3545" :
+            colorSemaforo == "Amarillo" ? "#ffc107" :
+            "#28a745";
+
+            var colorFondo = colorSemaforo == "Rojo" ? "#fff1f1" :
+            colorSemaforo == "Amarillo" ? "#fff9e6" :
+            "#edfbee";
+
+            var icono = colorSemaforo == "Rojo" ? "bi bi-emoji-frown" :
+            colorSemaforo == "Amarillo" ? "bi bi-emoji-neutral" :
+            "bi bi-emoji-smile";
+
+            <div class="col-md-6 col-lg-4">
+                <div class="card rendimiento-card shadow-lg border-0 h-100 position-relative overflow-hidden"
+                     style="background-color:@colorFondo; border-top:6px solid @colorBorde; border-radius:22px; transition:all 0.3s ease;">
+
+                    <div class="position-absolute" style="top:-40px; right:-40px; opacity:0.1; font-size:9rem; color:@colorBorde;">
+                        <i class="@icono"></i>
+                    </div>
+
+                    <div class="card-body p-4">
+                        <h5 class="fw-bold text-dark mb-4 text-uppercase" style="letter-spacing:0.5px; border-bottom:2px solid @colorBorde; display:inline-block;">
+                            <i class="bi bi-journal-text me-2 text-primary"></i>Periodo Académico
+                        </h5>
+
+                        <div class="ps-1 mb-3">
+                            <p class="mb-2">
+                                <span class="fw-semibold text-secondary text-uppercase small d-block">Materia</span>
+                                <span class="fs-6 text-dark">@rendimiento.Materia.Nombre</span>
+                            </p>
+                            <p class="mb-2">
+                                <span class="fw-semibold text-secondary text-uppercase small d-block">Materias Perdidas</span>
+                                <span class="fs-6 text-dark">@rendimiento.Fallas</span>
+                            </p>
+                            <p class="mb-0">
+                                <span class="fw-semibold text-secondary text-uppercase small d-block">Materias Inscritas</span>
+                                <span class="fs-6 text-dark">@rendimiento.Materia.IntensidadHoraria</span>
+                            </p>
+                        </div>
+
+                        <div class="text-center mt-4">
+                            <div class="rounded-circle d-inline-flex justify-content-center align-items-center shadow-sm mb-2"
+                                 style="width:70px; height:70px; background-color:@colorBorde; color:white;">
+                                <i class="@icono fs-2"></i>
+                            </div>
+                            <p class="mt-2 mb-0 fs-6 text-dark">
+                                <span class="fw-semibold">Estado del Semáforo:</span>
+                                <span class="fw-bold text-uppercase ms-1" style="color:@colorBorde;">@colorSemaforo</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    
+    <div class="text-center mt-5">
+        <a asp-action="Index" asp-controller="Estudiantes"
+           class="btn btn-outline-primary px-4 py-2 rounded-pill shadow-sm fw-semibold">
+            <i class="bi bi-arrow-left me-2"></i> Volver a la lista
+        </a>
+    </div>
+</div>
+
+
+<style>
+    
+    .rendimiento-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+    }
+
+    
+    h2, h5 {
+        font-family: 'Poppins', 'Segoe UI', sans-serif;
+    }
+
+    h5 {
+        font-size: 1.1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    p, span {
+        font-family: 'Segoe UI', sans-serif;
+        line-height: 1.5;
+    }
+
+   
+    .bi-emoji-smile, .bi-emoji-frown, .bi-emoji-neutral {
+        transition: transform 0.3s ease, color 0.3s ease;
+    }
+
+    .rendimiento-card:hover .bi-emoji-smile,
+    .rendimiento-card:hover .bi-emoji-frown,
+    .rendimiento-card:hover .bi-emoji-neutral {
+        transform: scale(1.25);
+    }
+
+    .rendimiento-card::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -75%;
+        width: 50%;
+        height: 100%;
+        background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.25) 50%, rgba(255,255,255,0) 100%);
+        transform: skewX(-20deg);
+        transition: left 0.7s ease;
+    }
+
+    .rendimiento-card:hover::after {
+        left: 125%;
+    }
+
+   
+    .container {
+        max-width: 1200px;
+    }
+
+    .leyenda span {
+        font-size: 0.95rem;
+        letter-spacing: 0.3px;
+    }
+</style>

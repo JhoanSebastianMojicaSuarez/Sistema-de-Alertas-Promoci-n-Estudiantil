@@ -1,0 +1,119 @@
+﻿@model AppUdies.Models.EstadoSnies
+
+@{
+    ViewData["Title"] = "Detalles del Estado SNIES";
+}
+
+<head>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #0AA8B0, #00c6ff, #0072ff, #0AA8B0);
+            background-size: 400% 400%;
+            animation: gradientMove 10s ease infinite;
+            color: #333;
+        }
+
+        h1 {
+            color: #fff;
+            font-weight: 700;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        h4 {
+            color: #0AA8B0;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            padding: 30px;
+            margin: 40px auto;
+            max-width: 600px;
+            transition: all 0.3s ease;
+        }
+
+            .card:hover {
+                box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+            }
+
+        dl.row dt {
+            color: #0AA8B0;
+            font-weight: 600;
+            text-align: end;
+        }
+
+        dl.row dd {
+            color: #333;
+        }
+
+        hr {
+            border-top: 2px solid #0AA8B0;
+            width: 60px;
+            margin: 10px auto 25px auto;
+        }
+
+        .btn {
+            border-radius: 25px;
+            font-weight: 600;
+            padding: 10px 20px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background-color: #0AA8B0;
+            border: none;
+        }
+
+            .btn-primary:hover {
+                background-color: #09939a;
+                transform: translateY(-2px);
+            }
+
+        .btn-secondary {
+            background-color: #6c757d;
+            border: none;
+        }
+
+            .btn-secondary:hover {
+                background-color: #5a6268;
+                transform: translateY(-2px);
+            }
+
+        .text-center {
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1><i class="bi bi-eye-fill"></i> Detalles del Estado SNIES</h1>
+
+        <div class="card">
+            <h4><i class="bi bi-file-earmark-text"></i> Información General</h4>
+            <hr />
+
+            <dl class="row">
+                <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Nombre)</dt>
+                <dd class="col-sm-8">@Html.DisplayFor(model => model.Nombre)</dd>
+            </dl>
+
+            <div class="text-center mt-4">
+                <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-primary me-2">
+                    <i class="bi bi-pencil"></i> Editar
+                </a>
+                <a asp-action="Index" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left"></i> Volver a la lista
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
